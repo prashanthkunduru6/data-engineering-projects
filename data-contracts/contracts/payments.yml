@@ -1,0 +1,11 @@
+dataset: payments
+owner: finance-data
+columns:
+  payment_id:  {type: VARCHAR, required: true, unique: true}
+  customer_id: {type: VARCHAR, required: true}
+  amount:      {type: DOUBLE,  required: true, min: 0.01, max: 50000}
+  currency:    {type: VARCHAR, required: true, allowed: [USD, EUR, GBP]}
+  paid_at:     {type: TIMESTAMP, required: true}
+  email_hash:  {type: VARCHAR, pii: masked}
+freshness: {column: paid_at, max_age_hours: 24}
+volume: {min_rows: 1000}
