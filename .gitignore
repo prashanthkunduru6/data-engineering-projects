@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+data/
+*.duckdb
+*.parquet
+spark-warehouse/
+result.json
