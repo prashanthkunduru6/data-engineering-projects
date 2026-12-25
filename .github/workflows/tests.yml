@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [streaming-lakehouse, warehouse-mcp-server, spark-skew-lab, data-contracts]
+        project: [self-healing-lakehouse, streaming-lakehouse, warehouse-mcp-server, spark-skew-lab, data-contracts]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,3 +17,4 @@ jobs:
         working-directory: ${{ matrix.project }}
       - run: python -m pytest -q tests
         working-directory: ${{ matrix.project }}
+        env: {CRASH_EVERY: "1"}
